@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3ece7">
+    <meta
+      name="description"
+      content="Ресторан «Секретное Место» — меню, часы работы и наши контакты."
+    >
+    <title>Ресторан «Секретное Место»</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #29211e;
+        --muted: #887b74;
+        --paper: #fffdfa;
+        --line: #f0e9e4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 22px 14px;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .55), transparent 48%),
+          #f1e9e3;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #c58a5f;
+        outline-offset: 3px;
+      }
+
+      .page {
+        width: min(100%, 440px);
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid rgba(91, 53, 37, .08);
+        border-radius: 34px;
+        background:
+          radial-gradient(circle, rgba(129, 100, 82, .06) 1px, transparent 1.5px) 0 0 / 22px 22px,
+          #fffdfa;
+        box-shadow: 0 18px 60px rgba(60, 39, 28, .13);
+      }
+
+      .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 36px 22px 24px;
+        text-align: center;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 68px;
+        height: 68px;
+        margin-bottom: 23px;
+        place-items: center;
+        border: 1px solid #b9a692;
+        border-radius: 50%;
+        background: #33231d;
+        box-shadow: inset 0 0 0 4px #33231d, inset 0 0 0 5px rgba(244, 224, 197, .5);
+        color: #f7ead9;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow,
+      .reviews-kicker {
+        margin: 0 0 5px;
+        color: #9a7d69;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700;
+      }
+
+      h1 {
+        max-width: 360px;
+        font-size: clamp(27px, 8vw, 36px);
+        line-height: 1.12;
+      }
+
+      .tagline {
+        margin: 9px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .location {
+        margin: 20px 0 0;
+        color: #8a7a70;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      .content {
+        padding: 0 18px 20px;
+      }
+
+      .arrow {
+        margin-left: auto;
+        color: #9a8d84;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .quick-links {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      .quick-card {
+        display: flex;
+        min-height: 122px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid rgba(91, 53, 37, .05);
+        border-radius: 17px;
+        background: rgba(255, 255, 255, .88);
+        box-shadow: 0 4px 14px rgba(53, 38, 29, .06);
+        font-size: 13px;
+        font-weight: 700;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+
+      .quick-card:active,
+      .link-row:active,
+      .review-row:active {
+        transform: scale(.985);
+      }
+
+      .quick-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 3px;
+        place-items: center;
+        border-radius: 50%;
+        background: #f7f0e9;
+        color: #76513d;
+      }
+
+      .quick-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .quick-caption {
+        color: #988a80;
+        font-size: 10px;
+        font-weight: 400;
+      }
+
+      .link-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .link-row,
+      .review-row {
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 13px;
+        border: 1px solid rgba(91, 53, 37, .045);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, .94);
+        box-shadow: 0 3px 10px rgba(53, 38, 29, .055);
+        font-size: 13px;
+        font-weight: 600;
+        transition: transform .15s ease;
+      }
+
+      .service-icon,
+      .map-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        place-items: center;
+        border-radius: 50%;
+        color: white;
+      }
+
+      .service-icon svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .wifi {
+        background: #5a3929;
+      }
+
+      .whatsapp {
+        background: #20b878;
+      }
+
+      .telegram {
+        background: #269bd3;
+      }
+
+      .instagram {
+        background: linear-gradient(145deg, #7846c7, #e43f71 58%, #f3a33c);
+      }
+
+      .vk {
+        background: #2787e8;
+      }
+
+      .link-label {
+        min-width: 0;
+      }
+
+      .reviews {
+        margin-top: 20px;
+        padding: 21px 14px 14px;
+        border: 1px solid #f1e6dc;
+        border-radius: 20px;
+        background: #fbf5ef;
+        text-align: center;
+      }
+
+      .reviews-kicker {
+        margin-bottom: 6px;
+        font-size: 9px;
+      }
+
+      h2 {
+        font-size: clamp(23px, 7vw, 29px);
+        line-height: 1.18;
+      }
+
+      .reviews-copy {
+        margin: 7px 0 15px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .review-links {
+        display: grid;
+        gap: 7px;
+      }
+
+      .review-row {
+        min-height: 47px;
+        gap: 10px;
+        padding: 7px 10px;
+        background: rgba(255, 255, 255, .84);
+        font-size: 11px;
+        text-align: left;
+      }
+
+      .map-icon {
+        width: 29px;
+        height: 29px;
+        flex-basis: 29px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .yandex {
+        background: #e54b38;
+      }
+
+      .gis {
+        background: #37a858;
+        font-size: 11px;
+      }
+
+      .footer-note {
+        margin: 17px 0 0;
+        color: #a4968c;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      @media (min-width: 600px) {
+        body {
+          padding-top: 40px;
+          padding-bottom: 40px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <a class="brand-mark" href="#" aria-label="Ресторан «Секретное Место»">
+          <span>Секретное<br>место</span>
+        </a>
+        <p class="eyebrow">Ресторан</p>
+        <h1>«Секретное Место»</h1>
+        <p class="tagline">Спасибо, что заглянули на кофе</p>
+        <p class="location">Касса · город</p>
+      </header>
+
+      <!-- Замените href="#" у каждого блока на его собственную ссылку. -->
+      <section class="content" aria-label="Ссылки ресторана">
+        <div class="quick-links">
+          <a class="quick-card" href="#">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.2"></circle>
+                <path d="M5.5 19c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"></path>
+                <path d="m17.5 8.2 1.2 1.2 2.2-2.4"></path>
+              </svg>
+            </span>
+            <span>Часы работы</span>
+            <span class="quick-caption">Когда мы открыты</span>
+          </a>
+        </div>
+
+        <section class="reviews" aria-labelledby="reviews-title">
+          <p class="reviews-kicker">Нам важна ваша оценка</p>
+          <h2 id="reviews-title">Оцените нас на картах</h2>
+          <p class="reviews-copy">Будем благодарны за пару слов о вашем визите.</p>
+          <div class="review-links">
+            <a class="review-row" href="#">
+              <span class="map-icon yandex" aria-hidden="true">Я</span>
+              <span>Отзыв в Яндекс Картах</span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="review-row" href="#">
+              <span class="map-icon gis" aria-hidden="true">2Г</span>
+              <span>Отзыв в 2ГИС</span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="link-list" aria-label="Связаться с нами">
+          <a class="link-row" href="#">
+            <span class="service-icon wifi" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3.5 9a13 13 0 0 1 17 0M6.8 12.5a8 8 0 0 1 10.4 0M10 16a3.2 3.2 0 0 1 4 0"></path>
+                <circle cx="12" cy="19" r="1"></circle>
+              </svg>
+            </span>
+            <span class="link-label">Подключиться к Wi-Fi</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="link-row" href="#">
+            <span class="service-icon whatsapp" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z"></path>
+                <path d="M9 8.5c.4 2.5 2 4.2 4.6 5"></path>
+                <path d="m9.2 8.4.8-.7 1.1 1.8-.7.8M13.5 13l.7-.7 1.8 1.1-.7.9"></path>
+              </svg>
+            </span>
+            <span class="link-label">Написать в WhatsApp</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="link-row" href="#">
+            <span class="service-icon telegram" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m4 11 15-6-3.5 15-4.2-5-3 2 .6-4.5L18 7"></path>
+              </svg>
+            </span>
+            <span class="link-label">Наш Telegram</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="link-row" href="#">
+            <span class="service-icon instagram" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="5"></rect>
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <circle class="icon-fill" cx="17.5" cy="6.8" r="1"></circle>
+              </svg>
+            </span>
+            <span class="link-label">Мы в Instagram</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="link-row" href="#">
+            <span class="service-icon vk" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4.5 7.5h3.2c.3 3.2 1.8 5.1 2.9 5.5V7.5h3v2.8c1.1-.1 2.4-1.8 2.8-2.8h3.1a8 8 0 0 1-2.8 4.1 8.8 8.8 0 0 1 3.2 4.9h-3.4c-.5-1.5-1.7-2.9-2.9-3v3h-.5c-4.5 0-6.9-3.1-6.6-9Z"></path>
+              </svg>
+            </span>
+            <span class="link-label">Мы во ВКонтакте</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+        <p class="footer-note">Будем рады видеть вас снова</p>
+      </section>
+    </main>
+  </body>
+</html>
